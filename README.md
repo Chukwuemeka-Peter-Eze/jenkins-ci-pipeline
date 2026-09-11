@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![GitHub last commit](https://img.shields.io/github/last-commit/Chukwuemeka-Peter-Eze/Jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub repo size](https://img.shields.io/github/repo-size/Chukwuemeka-Peter-Eze/Jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub stars](https://img.shields.io/github/stars/Chukwuemeka-Peter-Eze/Jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub forks](https://img.shields.io/github/forks/Chukwuemeka-Peter-Eze/Jenkins-cicd-pipeline?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
+![GitHub repo size](https://img.shields.io/github/repo-size/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
+![GitHub stars](https://img.shields.io/github/stars/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
+![GitHub forks](https://img.shields.io/github/forks/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Jenkins](https://img.shields.io/badge/Jenkins-CI-red?style=for-the-badge&logo=jenkins)
 ![Docker](https://img.shields.io/badge/Docker-Containerization-blue?style=for-the-badge&logo=docker)
 ![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=openjdk)
@@ -17,23 +17,50 @@
 
 ---
 
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Objectives](#objectives)
+- [Solution Architecture](#solution-architecture)
+- [Technology Stack](#technology-stack)
+- [Prerequisites](#prerequisites)
+- [AWS Infrastructure](#aws-infrastructure)
+- [Clone the Repository](#clone-the-repository)
+- [Jenkins Installation and Configuration](#jenkins-installation-and-configuration)
+- [Source Code Management](#source-code-management)
+- [Java Application and Maven Build](#java-application-and-maven-build)
+- [Docker Containerization](#docker-containerization)
+- [Sonatype Nexus Repository](#sonatype-nexus-repository)
+- [Jenkins Pipeline Execution](#jenkins-pipeline-execution)
+- [CI Pipeline Summary](#ci-pipeline-summary)
+- [Project Outcome](#project-outcome)
+- [Troubleshooting](#troubleshooting)
+- [Important Commands Practiced](#important-commands-practiced)
+- [Key Skills Demonstrated](#key-skills-demonstrated)
+- [Lessons Learned](#lessons-learned)
+- [Next Steps](#next-steps)
+- [Repository Structure](#repository-structure)
+- [Related Documentation](#related-documentation)
+- [Conclusion](#conclusion)
+- [Connect With Me](#connect-with-me)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
+
+---
+
 ## Project Overview
 
 This repository documents the implementation of a production-inspired **Continuous Integration (CI) pipeline** built with **Jenkins**, **Java**, **Maven**, **Docker**, **Sonatype Nexus Repository**, and **AWS EC2**.
 
-The project demonstrates how modern DevOps teams automate software builds, package applications into Docker images, and publish those images to a private artifact repository.
-
-Rather than manually compiling code, building Docker images, and distributing artifacts, Jenkins automates the entire workflow whenever changes are made to the application's source code.
+The project demonstrates how modern DevOps teams automate software builds, package applications into Docker images, and publish those images to a private artifact repository. Rather than manually compiling code, building Docker images, and distributing artifacts, Jenkins automates the entire workflow whenever changes are made to the application's source code.
 
 The complete environment was provisioned and configured on an **Ubuntu EC2 instance hosted on Amazon Web Services (AWS)**, providing hands-on experience with Linux administration, cloud infrastructure, CI automation, containerization, and artifact management.
 
-This project also includes real-world troubleshooting scenarios encountered during implementation, making it a practical demonstration of problem-solving skills expected of DevOps Engineers.
+This project also includes real-world troubleshooting scenarios encountered during implementation, making it a practical demonstration of the problem-solving skills expected of DevOps engineers.
 
 ---
 
-## Project Objectives
-
-The objectives of this project were to:
+## Objectives
 
 - Build an end-to-end Continuous Integration (CI) pipeline using Jenkins.
 - Configure Jenkins on an AWS EC2 Ubuntu server.
@@ -41,7 +68,7 @@ The objectives of this project were to:
 - Automate Java application builds using Maven.
 - Package Java applications into executable JAR files.
 - Build Docker images automatically after successful compilation.
-- Configure Sonatype Nexus Repository as a private Docker Registry.
+- Configure Sonatype Nexus Repository as a private Docker registry.
 - Authenticate Jenkins with Nexus Repository.
 - Push Docker images to a private artifact repository.
 - Practice Linux system administration commands.
@@ -50,15 +77,11 @@ The objectives of this project were to:
 
 ---
 
-# Solution Architecture
+## Solution Architecture
 
 ![Project Architecture](assets/images/jenkins-cicd-architecture.gif)
 
----
-
-## CI Pipeline Workflow
-
-The Continuous Integration workflow implemented in this project follows the sequence below:
+### CI Pipeline Workflow
 
 ```text
 
@@ -139,94 +162,53 @@ This automated workflow eliminates repetitive manual tasks while ensuring every 
 
 ---
 
-# Technologies Used
+## Technology Stack
 
 | Technology | Purpose |
 |------------|---------|
-| AWS EC2 | Cloud Infrastructure |
-| Ubuntu Linux | Operating System |
-| Git | Version Control |
-| GitHub | Source Code Repository |
+| AWS EC2 | Cloud infrastructure |
+| Ubuntu Linux | Operating system |
+| Git | Version control |
+| GitHub | Source code repository |
 | Jenkins | Continuous Integration |
-| Java 17 | Application Development |
-| Apache Maven | Build Automation |
+| Java 17 | Application development |
+| Apache Maven | Build automation |
 | Docker | Containerization |
-| Sonatype Nexus Repository | Docker Registry & Artifact Repository |
-| Groovy | Jenkins Pipeline Scripting |
-| SSH | Remote Server Administration |
+| Sonatype Nexus Repository | Docker registry and artifact repository |
+| Groovy | Jenkins pipeline scripting |
+| SSH | Remote server administration |
 
 ---
 
-# Repository Structure
+## Prerequisites
 
-```text
-jenkins-cicd-pipeline/
-│
-├── Jenkinsfile
-├── Dockerfile
-├── pom.xml
-├── README.md
-├── LICENSE
-├── .gitignore
-│
-├── src/
-│   ├── main/
-│   └── test/
-│
-├── docs/
-│   ├── setup.md
-│   ├── commands.md
-│   ├── troubleshooting.md
-│   ├── lessons-learned.md
-│   ├── project-structure.md
-│   └── video-script.md
-│
-├── assets/
-|   ├── images/
-└── 
-```
+| Requirement | Purpose |
+|-------------|---------|
+| AWS Account | Provision the EC2 instance |
+| SSH Key Pair (.pem) | Connect to the EC2 instance |
+| Git | Clone the repository |
+| GitHub Account | Host the source code Jenkins pulls from |
+| Web Browser | Access Jenkins and Nexus web interfaces |
+| Terminal | Execute Linux, Docker, and Maven commands |
+| Basic Java/Maven familiarity | Understand the application being built |
+
+The EC2 instance itself hosts Jenkins, Docker, Nexus, the JDK, and Maven, no local installation of these is required beyond what's listed above.
 
 ---
 
-# AWS Infrastructure
+## AWS Infrastructure
 
-The entire CI environment was deployed and managed on an **Ubuntu EC2 instance** hosted on **Amazon Web Services (AWS)**.
+The entire CI environment was deployed and managed on an **Ubuntu EC2 instance** hosted on **Amazon Web Services (AWS)**. Using a cloud-based environment simulated a real-world DevOps infrastructure where build servers, artifact repositories, and automation tools run on virtual machines instead of local systems.
 
-Using a cloud-based environment allowed me to simulate a real-world DevOps infrastructure where build servers, artifact repositories, and automation tools are deployed on virtual machines instead of local systems.
+The EC2 instance hosted: the Jenkins automation server, Docker Engine, Sonatype Nexus Repository, the Java Development Kit (JDK), Apache Maven, and Git.
 
-The EC2 instance hosted the following services:
+### Amazon EC2 Instance
 
-- Jenkins Automation Server
-- Docker Engine
-- Sonatype Nexus Repository
-- Java Development Kit (JDK)
-- Apache Maven
-- Git
-
----
-
-## Amazon EC2 Instance
-
-The Jenkins server was provisioned on an Ubuntu EC2 instance.
-
-### Responsibilities
-
-- Hosting Jenkins
-- Running Docker
-- Building Java applications
-- Managing Docker images
-- Hosting Nexus Repository
-- Executing CI jobs
-
-### EC2 Dashboard
+The Jenkins server was provisioned on an Ubuntu EC2 instance responsible for hosting Jenkins, running Docker, building Java applications, managing Docker images, hosting Nexus Repository, and executing CI jobs.
 
 ![AWS EC2 Dashboard](assets/images/aws-ec2-dashboard.png)
 
----
-
-## Security Group Configuration
-
-To allow external access to the required services, the following inbound rules were configured.
+### Security Group Configuration
 
 | Port | Service |
 |------|---------|
@@ -235,55 +217,36 @@ To allow external access to the required services, the following inbound rules w
 | 8081 | Nexus Repository UI |
 | 8083 | Docker Hosted Registry |
 
-### AWS Security Group
-
 ![AWS Security Group](assets/images/aws-security-group.png)
 
----
-
-## SSH Connection
-
-The EC2 instance was managed remotely using SSH.
-
-Example command:
+### SSH Connection
 
 ```bash
 ssh -i my-key.pem ubuntu@<EC2-PUBLIC-IP>
 ```
 
-### SSH Session
-
 ![SSH Connection](assets/images/aws-ssh-terminal.png)
 
 ---
 
-# Jenkins Installation
+## Clone the Repository
 
-Jenkins served as the automation engine responsible for orchestrating the Continuous Integration workflow.
+On the EC2 instance (or locally, to review the project first):
 
-After launching the EC2 instance, Jenkins was installed, configured, and secured before creating the pipeline.
-
-The installation process included:
-
-- Installing Java
-- Installing Jenkins
-- Starting the Jenkins service
-- Enabling Jenkins at boot
-- Accessing Jenkins from a web browser
-- Unlocking Jenkins
-- Installing recommended plugins
+```bash
+git clone https://github.com/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline.git
+cd jenkins-cicd-pipeline
+```
 
 ---
 
-## Jenkins Dashboard
+## Jenkins Installation and Configuration
+
+Jenkins served as the automation engine responsible for orchestrating the CI workflow. After launching the EC2 instance, Jenkins was installed, configured, and secured before creating the pipeline: installing Java, installing Jenkins, starting and enabling the service, accessing Jenkins from a browser, unlocking it, and installing the recommended plugins.
 
 ![Jenkins Dashboard](assets/images/jenkins-dashboard.png)
 
----
-
-# Jenkins Plugins
-
-Several plugins were installed to support the pipeline.
+### Jenkins Plugins
 
 | Plugin | Purpose |
 |---------|----------|
@@ -293,148 +256,57 @@ Several plugins were installed to support the pipeline.
 | Maven Integration | Maven build support |
 | Docker Pipeline | Docker automation |
 
-### Installed Plugins
-
 ![Installed Plugins](assets/images/jenkins-plugins.png)
-
----
-
-# Global Tool Configuration
-
-Jenkins was configured with the required development tools.
-
-Configured tools include:
-
-- JDK
-- Maven
-- Git
-
-This allows Jenkins to automatically invoke the correct versions during pipeline execution.
 
 ### Global Tool Configuration
 
+Jenkins was configured with the required development tools, JDK, Maven, and Git, so it can automatically invoke the correct versions during pipeline execution.
+
 ![Global Tool Configuration](assets/images/jenkins-global-tools.png)
-
----
-
-# Jenkins Credentials
-
-To securely authenticate with external services, credentials were stored inside Jenkins instead of hardcoding usernames and passwords.
-
-Credentials configured:
-
-- GitHub Credentials
-- Nexus Repository Credentials
-
-This approach improves security while keeping the pipeline reusable and maintainable.
 
 ### Jenkins Credentials
 
+Credentials were stored inside Jenkins instead of hardcoding usernames and passwords: GitHub credentials and Nexus Repository credentials. This improves security while keeping the pipeline reusable and maintainable.
+
 ![Jenkins Credentials](assets/images/jenkins-credentials.png)
-
----
-
-# Jenkins Job Configuration
-
-A Pipeline Job was created to automate the build process.
-
-The job was configured to:
-
-- Pull source code from GitHub
-- Execute Maven build
-- Build Docker image
-- Authenticate with Nexus Repository
-- Push Docker image to Nexus
 
 ### Jenkins Job Configuration
 
+A Pipeline Job was created to pull source code from GitHub, execute the Maven build, build the Docker image, authenticate with Nexus Repository, and push the Docker image.
+
 ![Jenkins Job](assets/images/jenkins-job-configuration.png)
 
----
-
-# Jenkinsfile
-
-The project uses **Pipeline as Code**, where the entire CI process is defined inside a `Jenkinsfile`.
-
-This makes the build process version-controlled, repeatable, and easy to maintain.
-
-Typical pipeline stages include:
-
-- Checkout
-- Build
-- Package
-- Docker Build
-- Docker Login
-- Docker Push
-
 ### Jenkinsfile
+
+The project uses **Pipeline as Code**, where the entire CI process is defined inside a `Jenkinsfile`, making the build process version-controlled, repeatable, and easy to maintain. Typical stages: Checkout, Build, Package, Docker Build, Docker Login, Docker Push.
 
 ![Jenkinsfile](assets/images/jenkinsfile.png)
 
 ---
 
-# Source Code Management
+## Source Code Management
 
-The application source code is hosted on GitHub and serves as the single source of truth for the Jenkins pipeline.
-
-Every pipeline execution begins by cloning the latest version of the repository before starting the build process.
-
-Version control ensures reproducibility, collaboration, and traceability of all project changes.
-
----
-
-## GitHub Repository
-
-The repository contains all project resources required for the CI pipeline.
-
-### Key Files
-
-- `Jenkinsfile`
-- `Dockerfile`
-- `pom.xml`
-- Java Source Code
-- README Documentation
-- Supporting Documentation
+The application source code is hosted on GitHub and serves as the single source of truth for the Jenkins pipeline. Every pipeline execution begins by cloning the latest version of the repository before starting the build process, ensuring reproducibility, collaboration, and traceability of all project changes.
 
 ### GitHub Repository
 
+Key files: `Jenkinsfile`, `Dockerfile`, `pom.xml`, Java source code, and this documentation.
+
 ![GitHub Repository](assets/images/github-repository.png)
 
----
-
-## Commit History
-
-The commit history demonstrates incremental development throughout the project.
+### Commit History
 
 ![GitHub Commit History](assets/images/github-commit-history.png)
 
 ---
 
-# Java Application
+## Java Application and Maven Build
 
-The sample application used throughout this project is a Java application managed using Apache Maven.
-
-Jenkins automatically compiles and packages the application into an executable JAR file before creating the Docker image.
-
----
-
-## Java Project Structure
+The sample application is a Java application managed with Apache Maven. Jenkins automatically compiles and packages it into an executable JAR file before creating the Docker image.
 
 ![Java Project](assets/images/java-project-structure.png)
 
----
-
-# Apache Maven
-
-Apache Maven automates dependency management, project compilation, testing, and packaging.
-
-Within this CI pipeline, Maven is responsible for transforming the Java source code into a deployable JAR artifact.
-
----
-
-## Maven Build Lifecycle
-
-This project primarily uses the following Maven phases:
+### Maven Build Lifecycle
 
 | Phase | Description |
 |--------|-------------|
@@ -443,222 +315,109 @@ This project primarily uses the following Maven phases:
 | test | Executes unit tests |
 | package | Packages the application into a JAR |
 
----
-
-## Maven Build Command
-
 ```bash
 mvn package
 ```
 
----
-
-## Successful Build Output
-
-After executing the build, Maven generates the packaged application inside the `target/` directory.
-
-Expected output:
-
-```text
-BUILD SUCCESS
-```
-
----
-
-## Successful Maven Build
+A successful build produces `BUILD SUCCESS` and generates the packaged application inside the `target/` directory.
 
 ![Maven Build](assets/images/maven-package-success.png)
-
----
-
-## Generated Target Directory
-
-The generated executable JAR file is stored inside the `target` directory.
-
 ![Target Directory](assets/images/maven-target-folder.png)
 
 ---
 
-# Docker Containerization
+## Docker Containerization
 
-Once Maven successfully packages the application, Docker builds a lightweight container image that can be deployed consistently across environments.
+Once Maven successfully packages the application, Docker builds a lightweight container image that can be deployed consistently across environments, ensuring the application runs with the same dependencies regardless of where it's deployed.
 
-Containerization ensures that the application runs with the same dependencies regardless of the deployment environment.
+### Docker Build Process
 
----
-
-## Docker Build Process
-
-The Docker image is built automatically by Jenkins using the project's Dockerfile.
-
-Example command:
+Built automatically by Jenkins using the project's Dockerfile:
 
 ```bash
 docker build -t java-maven-app:1.1 .
 ```
 
----
-
-## Dockerfile
-
-![Dockerfile](assets/inages/dockerfile.png)
-
----
-
-## Docker Build Output
-
+![Dockerfile](assets/images/dockerfile.png)
 ![Docker Build](assets/images/docker-build.png)
 
----
-
-# Docker Image Verification
-
-After building the application image, Docker stores it locally.
-
-The available images can be verified using:
+### Docker Image Verification
 
 ```bash
 docker images
 ```
 
----
-
-## Docker Images
-
 ![Docker Images](assets/images/docker-images.png)
 
----
-
-# Running Docker Containers
-
-Running containers can be inspected using:
+### Running and Inspecting Containers
 
 ```bash
 docker ps
-```
-
-This confirms that the required services are active.
-
-During this project, Docker was used to run:
-
-- Sonatype Nexus Repository
-- Supporting application containers
-
----
-
-## Running Containers
-
-![Docker PS](assets/images/docker-ps.png)
-
----
-
-# Inspecting Docker Containers
-
-Container details were verified using Docker inspection commands.
-
-Examples include:
-
-```bash
 docker inspect nexus
-```
-
-```bash
 docker logs <container-id>
-```
-
-```bash
 docker exec -it <container-id> sh
 ```
 
-These commands were essential during troubleshooting and debugging.
+During this project, Docker was used to run Sonatype Nexus Repository and supporting application containers. These inspection commands were essential during troubleshooting.
 
----
-
-## Docker Logs
-
+![Running Containers](assets/images/docker-ps.png)
 ![Docker Logs](assets/images/docker-logs.png)
-
----
-
-## Docker Inspect
-
 ![Docker Inspect](assets/images/docker-inspect.png)
 
----
+### Docker Image Tagging
 
-# Docker Image Tagging
-
-Before publishing to Nexus Repository, the Docker image was tagged using the repository endpoint.
-
-Example:
+Before publishing to Nexus, the image was tagged using the repository endpoint:
 
 ```bash
-docker tag java-maven-app:1.1 <NEXUS-IP>:8083/java-maven-app:1.1
+docker tag java-maven-app:1.1 <EC2-PUBLIC-IP>:8083/java-maven-app:1.1
 ```
 
-Proper tagging ensures Docker knows the destination registry during image publication.
-
----
-
-## Tagged Docker Image
+Proper tagging ensures Docker knows the destination registry during publication.
 
 ![Tagged Docker Image](assets/images/docker-tagged-image.png)
 
 ---
 
-# Sonatype Nexus Repository
+## Sonatype Nexus Repository
 
-To simulate an enterprise-grade artifact management workflow, **Sonatype Nexus Repository** was deployed on the AWS EC2 instance and configured as a **private Docker Registry**.
+To simulate an enterprise-grade artifact management workflow, **Sonatype Nexus Repository** was deployed on the AWS EC2 instance and configured as a **private Docker registry**. Instead of pushing images to Docker Hub, the CI pipeline publishes to a private Nexus Docker Hosted Repository, improving security, giving greater control over artifacts, and mirroring how many organizations manage internal container images.
 
-Instead of pushing Docker images to Docker Hub, the CI pipeline publishes images to a private Nexus Docker Hosted Repository. This approach improves security, provides greater control over artifacts, and mirrors how many organizations manage internal container images.
+Nexus was deployed as a container, with persistent storage and both the web interface and Docker registry connector exposed:
 
----
+```bash
+docker run -d \
+--name nexus \
+-p 8081:8081 \
+-p 8083:8083 \
+-v nexus-data:/nexus-data \
+sonatype/nexus3
+```
 
-## Why Nexus Repository?
+Port `8081` serves the Nexus web interface, and `8083` is the Docker registry connector used for image push and pull operations, matching the Security Group rules configured earlier.
 
-Using Nexus Repository provides several advantages:
+### Why Nexus Repository?
 
 - Centralized artifact management
-- Private Docker Registry
+- Private Docker registry
 - Secure image storage
 - Version control for artifacts
 - Integration with CI/CD pipelines
 - Faster deployments using internal repositories
 - Reduced dependency on public registries
 
----
-
-## Nexus Login Page
-
 ![Nexus Login](assets/images/nexus-login.png)
-
----
-
-## Nexus Dashboard
-
 ![Nexus Dashboard](assets/images/nexus-dashboard.png)
 
----
-
-## Docker Hosted Repository
+### Docker Hosted Repository
 
 A Docker Hosted Repository was created to store application images generated by Jenkins.
 
 ![Docker Hosted Repository](assets/images/nexus-docker-hosted.png)
-
----
-
-## Repository Configuration
-
 ![Repository Configuration](assets/images/nexus-repository-settings.png)
 
----
+### Authenticating with Nexus
 
-# Authenticating with Nexus
-
-Before Jenkins can push Docker images, Docker must authenticate against the private registry.
-
-Example command:
+Before Jenkins can push Docker images, Docker must authenticate against the private registry:
 
 ```bash
 docker login <EC2-PUBLIC-IP>:8083
@@ -666,19 +425,9 @@ docker login <EC2-PUBLIC-IP>:8083
 
 Jenkins retrieves the Docker registry credentials securely from the Jenkins Credentials Store, preventing usernames and passwords from being hardcoded into the pipeline.
 
----
-
-## Successful Docker Login
-
 ![Docker Login](assets/images/docker-login-success.png)
 
----
-
-# Publishing Docker Images
-
-After successful authentication, Jenkins pushes the Docker image to the private registry.
-
-Example command:
+### Publishing Docker Images
 
 ```bash
 docker push <EC2-PUBLIC-IP>:8083/java-maven-app:1.1
@@ -686,75 +435,41 @@ docker push <EC2-PUBLIC-IP>:8083/java-maven-app:1.1
 
 This completes the build stage by storing the deployable application image inside Nexus Repository.
 
----
-
-## Docker Push
-
 ![Docker Push](assets/images/docker-push.png)
-
----
-
-## Uploaded Docker Image
-
-Once the push operation completes successfully, the image becomes available inside Nexus Repository.
-
 ![Uploaded Docker Image](assets/images/nexus-uploaded-image.png)
 
 ---
 
-# Jenkins Pipeline Execution
+## Jenkins Pipeline Execution
 
-The entire software delivery process is automated using a Jenkins Pipeline.
+The entire software delivery process is automated using a Jenkins Pipeline. Each stage executes sequentially, ensuring only successful builds progress to the next phase.
 
-Each stage executes sequentially, ensuring that only successful builds progress to the next phase.
-
-Pipeline Stages:
-
-1. Checkout Source Code
-2. Build Java Application
-3. Package Application with Maven
-4. Build Docker Image
+**Pipeline stages:**
+1. Checkout source code
+2. Build the Java application
+3. Package the application with Maven
+4. Build the Docker image
 5. Authenticate with Nexus Repository
-6. Push Docker Image
-7. Complete Build Successfully
-
-This automation minimizes manual intervention while ensuring repeatable and reliable software builds.
-
----
-
-## Pipeline Overview
+6. Push the Docker image
+7. Complete the build successfully
 
 ![Pipeline Overview](assets/images/jenkins-pipeline-overview.png)
-
----
-
-## Build History
 
 Jenkins records every build, making it easy to review previous executions, identify failures, and monitor pipeline health.
 
 ![Build History](assets/images/jenkins-build-history.png)
 
----
-
-## Console Output
-
-The Console Output provides detailed logs for every stage of the pipeline and serves as the primary troubleshooting resource during failed builds.
+The Console Output provides detailed logs for every stage and serves as the primary troubleshooting resource during failed builds.
 
 ![Console Output](assets/images/jenkins-console-output.png)
 
----
-
-## Successful Pipeline Execution
-
-This screenshot demonstrates a successful pipeline run from source code checkout to Docker image publication.
+A successful run, from source code checkout to Docker image publication:
 
 ![Successful Pipeline](assets/images/pipeline-success.png)
 
 ---
 
-# CI Pipeline Summary
-
-The completed CI workflow can be summarized as follows:
+## CI Pipeline Summary
 
 ```text
 Developer
@@ -795,15 +510,13 @@ Docker Image Available for Deployment
 
 ---
 
-# Key Achievements
-
-Throughout this project, I successfully:
+## Project Outcome
 
 - Configured Jenkins on an AWS EC2 Ubuntu instance.
 - Integrated Jenkins with GitHub for automated source code retrieval.
 - Automated Java application builds using Apache Maven.
 - Containerized the application using Docker.
-- Configured Sonatype Nexus Repository as a private Docker Registry.
+- Configured Sonatype Nexus Repository as a private Docker registry.
 - Authenticated Docker with Nexus using Jenkins Credentials.
 - Published Docker images to a private registry.
 - Diagnosed and resolved multiple real-world CI pipeline failures.
@@ -811,210 +524,110 @@ Throughout this project, I successfully:
 
 ---
 
-# Troubleshooting
+## Troubleshooting
 
-During the implementation of this project, I encountered several real-world challenges. Each issue required systematic investigation, log analysis, and iterative testing before arriving at a successful solution.
+Real-world challenges encountered during implementation, each required systematic investigation, log analysis, and iterative testing before arriving at a working solution. These experiences significantly improved my understanding of Jenkins, Docker, Linux, AWS networking, and Nexus Repository.
 
-These troubleshooting experiences significantly improved my understanding of Jenkins, Docker, Linux, AWS networking, and Nexus Repository.
+### Issue 1: Docker Permission Denied
 
----
-
-## Issue 1: Docker Permission Denied
-
-### Error
-
+**Error**
 ```text
 permission denied while trying to connect to the Docker daemon socket
 ```
+**Root cause:** the current user didn't have permission to communicate with the Docker daemon.
 
-### Root Cause
-
-The current user did not have permission to communicate with the Docker daemon.
-
-### Resolution
-
-Executed Docker commands with elevated privileges using:
-
-```bash
-sudo docker <command>
-```
-
-Alternatively, add the Jenkins user to the Docker group:
-
+**Resolution:** run Docker commands with elevated privileges (`sudo docker <command>`), or add the Jenkins user to the Docker group:
 ```bash
 sudo usermod -aG docker jenkins
 sudo systemctl restart jenkins
 ```
 
-### Screenshot
-
 ![Docker Permission Denied](assets/images/docker-permission-denied.png)
 
----
+### Issue 2: `/bin/bash` Not Found
 
-## Issue 2: `/bin/bash` Not Found
-
-### Error
-
+**Error**
 ```text
 OCI runtime exec failed:
 exec: "/bin/bash": no such file or directory
 ```
+**Root cause:** the Nexus container is based on Alpine Linux and doesn't include Bash.
 
-### Root Cause
-
-The Nexus container is based on Alpine Linux and does not include Bash.
-
-### Resolution
-
-Connected using the default shell:
-
+**Resolution:** connect using the default shell instead:
 ```bash
 docker exec -it <container-id> sh
 ```
 
-### Screenshot
-
 ![Docker Shell Error](assets/images/docker-bash-error.png)
 
----
+### Issue 3: Vim Could Not Save File
 
-## Issue 3: Vim Could Not Save File
-
-### Error
-
+**Error**
 ```text
 E45: 'readonly' option is set
 ```
+**Root cause:** the file was opened without write permission.
 
-### Root Cause
-
-The file was opened without write permission.
-
-### Resolution
-
-Reopened the file using sudo:
-
-```bash
-sudo vim filename
-```
-
-or
-
-```bash
-:w !sudo tee %
-```
-
-### Screenshot
+**Resolution:** reopen with sudo (`sudo vim filename`), or write out with `:w !sudo tee %`.
 
 ![Vim Error](assets/images/vim-readonly-error.png)
 
----
+### Issue 4: Docker Login Timeout
 
-## Issue 4: Docker Login Timeout
-
-### Error
-
+**Error**
 ```text
 Client.Timeout exceeded while awaiting headers
 ```
+**Root cause:** the Docker Registry endpoint was unreachable due to networking or port configuration.
 
-### Root Cause
-
-The Docker Registry endpoint was unreachable due to networking or port configuration.
-
-### Resolution
-
-- Verified Nexus container status.
-- Confirmed Docker Registry connector configuration.
-- Checked AWS Security Groups.
-- Verified Docker port mapping.
-
-### Screenshot
+**Resolution:** verified the Nexus container status, confirmed the Docker Registry connector configuration, checked AWS Security Groups, and verified the Docker port mapping.
 
 ![Docker Login Timeout](assets/images/docker-login-timeout.png)
 
----
+### Issue 5: 404 Not Found
 
-## Issue 5: 404 Not Found
-
-### Error
-
+**Error**
 ```text
 404 Not Found
 ```
+**Root cause:** Docker was authenticating against the wrong endpoint or an incorrect port.
 
-### Root Cause
-
-Docker was attempting to authenticate against the wrong endpoint or incorrect port.
-
-### Resolution
-
-Configured Docker Hosted Repository correctly and used the appropriate Docker connector port.
-
-### Screenshot
+**Resolution:** configured the Docker Hosted Repository correctly and used the appropriate Docker connector port.
 
 ![404 Error](assets/images/docker-404-error.png)
 
----
+### Issue 6: Connection Refused
 
-## Issue 6: Connection Refused
-
-### Error
-
+**Error**
 ```text
 dial tcp ... connect: connection refused
 ```
+**Root cause:** the Docker Registry connector wasn't listening on the expected port.
 
-### Root Cause
-
-The Docker Registry connector was not listening on the expected port.
-
-### Resolution
-
-- Verified Nexus configuration.
-- Confirmed Docker connector port.
-- Restarted Nexus container.
-- Validated port mapping using:
-
+**Resolution:** verified Nexus configuration, confirmed the connector port, restarted the Nexus container, and validated port mapping:
 ```bash
 sudo ss -tlnp
 ```
 
-### Screenshot
-
 ![Connection Refused](assets/images/docker-connection-refused.png)
 
----
+### Issue 7: 401 Unauthorized
 
-## Issue 7: 401 Unauthorized
-
-### Error
-
+**Error**
 ```text
 401 Unauthorized
 ```
+**Root cause:** incorrect Docker Registry credentials.
 
-### Root Cause
-
-Incorrect Docker Registry credentials.
-
-### Resolution
-
-Used the built-in Nexus administrator account with the correct username and password stored securely in Jenkins Credentials.
-
-### Screenshot
+**Resolution:** used the built-in Nexus administrator account, with the correct username and password stored securely in Jenkins Credentials.
 
 ![401 Unauthorized](assets/images/docker-401-unauthorized.png)
 
 ---
 
-# Important Commands Practiced
+## Important Commands Practiced
 
-Throughout this project, I practiced a wide range of Linux, Git, Docker, Maven, and Jenkins commands.
-
-## Git
-
+**Git**
 ```bash
 git clone
 git add .
@@ -1023,10 +636,7 @@ git push origin main
 git pull origin main
 ```
 
----
-
-## Maven
-
+**Maven**
 ```bash
 mvn clean
 mvn compile
@@ -1034,10 +644,7 @@ mvn test
 mvn package
 ```
 
----
-
-## Docker
-
+**Docker**
 ```bash
 docker build
 docker images
@@ -1053,10 +660,7 @@ docker stop
 docker start
 ```
 
----
-
-## Linux
-
+**Linux**
 ```bash
 sudo systemctl status jenkins
 sudo systemctl restart jenkins
@@ -1073,32 +677,40 @@ cd
 
 ---
 
-# Key Concepts Learned
+## Key Skills Demonstrated
 
-Throughout this project, I gained practical experience with:
-
-- Continuous Integration (CI)
-- Pipeline as Code
-- Jenkins Jobs
-- Jenkins Pipelines
-- Groovy Pipeline Syntax
-- Git Integration
-- Maven Build Lifecycle
-- Docker Images
-- Docker Containers
-- Docker Registry
-- Sonatype Nexus Repository
-- Artifact Management
-- AWS EC2 Administration
-- Linux System Administration
+**Cloud**
+- AWS EC2
+- Security Groups
 - SSH
-- Troubleshooting CI/CD Pipelines
+
+**DevOps**
+- Jenkins
+- Docker
+- Maven
+- Nexus Repository
+- CI pipelines
+
+**Linux**
+- User management
+- File permissions
+- Networking
+- Services
+- Process management
+
+**Version Control**
+- Git
+- GitHub
+
+**Documentation**
+- Markdown
+- Technical writing
+- Architecture documentation
+- Troubleshooting documentation
 
 ---
 
-# Lessons Learned
-
-This project reinforced several important engineering principles:
+## Lessons Learned
 
 - Automation improves consistency and reduces manual effort.
 - Logs are the first place to investigate pipeline failures.
@@ -1106,13 +718,11 @@ This project reinforced several important engineering principles:
 - Linux fundamentals are essential for DevOps engineering.
 - Secure credential management is critical for production pipelines.
 - Documentation is as valuable as implementation.
-- Troubleshooting is a core DevOps skill and often requires patience, observation, and iterative testing.
+- Troubleshooting is a core DevOps skill, and it often requires patience, observation, and iterative testing.
 
 ---
 
-# Future Improvements
-
-Possible enhancements for this project include:
+## Next Steps
 
 - Implement Continuous Deployment (CD) after the CI pipeline.
 - Deploy the Docker image to Kubernetes.
@@ -1126,92 +736,73 @@ Possible enhancements for this project include:
 
 ---
 
-# Skills Demonstrated
+## Repository Structure
 
-This project demonstrates practical experience with:
-
-### Cloud
-
-- AWS EC2
-- Security Groups
-- SSH
-
-### DevOps
-
-- Jenkins
-- Docker
-- Maven
-- Nexus Repository
-- CI Pipelines
-
-### Linux
-
-- User Management
-- File Permissions
-- Networking
-- Services
-- Process Management
-
-### Version Control
-
-- Git
-- GitHub
-
-### Documentation
-
-- Markdown
-- Technical Writing
-- Architecture Documentation
-- Troubleshooting Documentation
+```text
+jenkins-cicd-pipeline/
+│
+├── Jenkinsfile
+├── Dockerfile
+├── pom.xml
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── src/
+│   ├── main/
+│   └── test/
+│
+├── docs/
+│   ├── setup.md
+│   ├── commands.md
+│   ├── troubleshooting.md
+│   ├── lessons-learned.md
+│   ├── project-structure.md
+│   └── video-script.md
+│
+└── assets/
+    └── images/
+```
 
 ---
 
-# Related Documentation
+## Related Documentation
 
-Additional project documentation is available in the `docs` directory:
-
-- `setup.md`
-- `commands.md`
-- `troubleshooting.md`
-- `lessons-learned.md`
-- `project-structure.md`
-- `video-script.md`
+- `docs/setup.md`
+- `docs/commands.md`
+- `docs/troubleshooting.md`
+- `docs/lessons-learned.md`
+- `docs/project-structure.md`
+- `docs/video-script.md`
 
 ---
 
-# Author
+## Conclusion
+
+This project demonstrates a complete, production-inspired CI pipeline: source code managed on GitHub, builds automated with Jenkins and Maven, applications containerized with Docker, and artifacts published to a private Nexus registry, all running on infrastructure provisioned on AWS EC2.
+
+Beyond the pipeline itself, the real-world troubleshooting encountered along the way, permission errors, timeouts, authentication failures, reinforced that DevOps work is as much about diagnosing failures methodically as it is about building the happy path. This project sets up naturally for the next step: adding Continuous Deployment on top of this CI foundation.
+
+---
+
+## Connect With Me
 
 **Chukwuemeka Peter Eze**
-
 Cloud Security & DevOps Engineer
 
-GitHub: https://github.com/Chukwuemeka-Peter-Eze
+**GitHub:** https://github.com/Chukwuemeka-Peter-Eze
+**LinkedIn:** https://www.linkedin.com/in/chukwuemekapetereze/
 
-LinkedIn: https://www.linkedin.com/in/chukwuemekapetereze/
-
----
-
-# License
-
-This project is licensed under the MIT License.
+If you found this project useful, consider giving it a star to support my learning journey.
 
 ---
 
-# Acknowledgements
+## License
 
-Special thanks to the open-source community and the creators of the technologies used in this project:
-
-- Jenkins
-- Apache Maven
-- Docker
-- Sonatype Nexus Repository
-- Git
-- GitHub
-- Amazon Web Services (AWS)
-
-Their tools and documentation made this hands-on learning experience possible.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
 
 ---
 
-⭐ If you found this project helpful or interesting, consider giving the repository a star to support my learning journey.
+## Acknowledgements
 
+Thanks to the open-source community and the creators of the technologies used in this project: Jenkins, Apache Maven, Docker, Sonatype Nexus Repository, Git, GitHub, and Amazon Web Services (AWS). Their tools and documentation made this hands-on learning experience possible.

@@ -1,282 +1,214 @@
-# VIDEO-SCRIPT.md
+# Project Demonstration Video Script
 
-> A walkthrough script for demonstrating the Jenkins CI Pipeline project.
+**Project:** Building a Jenkins Continuous Integration (CI) Pipeline with Java, Maven, Docker, Nexus Repository, and AWS EC2
 
----
+**Target Duration:** 8-9 Minutes
 
-# Video Overview
+**Audience**
 
-**Project Title**
-
-Building a Jenkins Continuous Integration (CI) Pipeline with Java, Maven, Docker, Nexus Repository, and AWS EC2
-
-**Estimated Duration**
-
-8–12 Minutes
-
----
-
-# Opening (0:00 – 0:45)
-
-Hello everyone.
-
-My name is Chukwuemeka Peter Eze, and in this project I'll be demonstrating how I built a complete Jenkins Continuous Integration pipeline for a Java Maven application.
-
-The entire project was implemented on an AWS EC2 Ubuntu server using several DevOps tools, including:
-
-- Jenkins
-- GitHub
-- Java
-- Maven
-- Docker
-- Sonatype Nexus Repository
-- Linux (Ubuntu)
-
-The objective of this project was to automate the software build process, package the application into a Docker image, and publish that image to a private Docker registry hosted on Nexus Repository.
+- Recruiters
+- Hiring Managers
+- DevOps Engineers
+- Platform Engineers
+- Cloud Engineers
+- Software Engineers
+- Technical Interviewers
 
 ---
 
-# Project Architecture (0:45 – 2:00)
+## Video Objective
 
-(Display your architecture diagram.)
-
-Before looking at the implementation, let's understand the overall architecture.
-
-The workflow begins when source code is stored in GitHub.
-
-Jenkins connects to GitHub and checks out the latest version of the application.
-
-After retrieving the code, Jenkins executes a Maven build to compile and package the application into a JAR file.
-
-Once the build succeeds, Docker creates a container image using the generated JAR.
-
-The pipeline then authenticates with a Docker hosted repository in Sonatype Nexus Repository and pushes the Docker image there.
-
-This creates a repeatable and automated build process that can be executed whenever changes are made to the application.
+The purpose of this video is to demonstrate a complete Jenkins CI pipeline: automating a Java Maven build, packaging the application into a Docker image, and publishing that image to a private Docker registry hosted on Sonatype Nexus Repository, all running on an AWS EC2 Ubuntu server. The walkthrough also covers real troubleshooting encountered along the way.
 
 ---
 
-# AWS Infrastructure (2:00 – 3:00)
+## Scene 1: Introduction (45 seconds)
 
-(Display the AWS EC2 console and security group.)
+**Screen:** Open the GitHub repository homepage.
 
-Everything in this project runs on an Ubuntu EC2 instance hosted on AWS.
+**Narration**
 
-The instance hosts:
+> Hello everyone. My name is Chukwuemeka Peter Eze, and in this project I'll walk through how I built a complete Jenkins Continuous Integration pipeline for a Java Maven application.
 
-- Jenkins
-- Docker
-- Nexus Repository
-- Java
-- Maven
+> The entire project runs on an AWS EC2 Ubuntu server using Jenkins, GitHub, Java, Maven, Docker, Sonatype Nexus Repository, and Linux.
 
-I also configured the required security group rules to allow access to:
-
-- SSH
-- Jenkins
-- Nexus web interface
-- Docker Registry endpoint
-
-This environment closely resembles the type of infrastructure used in many real-world development environments.
+> The goal was to automate the software build process, package the application into a Docker image, and publish that image to a private Docker registry hosted on Nexus Repository.
 
 ---
 
-# GitHub Repository (3:00 – 4:00)
+## Scene 2: Project Architecture (60 seconds)
 
-(Display the GitHub repository.)
+**Screen:** Display the architecture diagram.
 
-The repository contains both the application source code and all supporting documentation.
+**Narration**
 
-Key files include:
+> Before the implementation, here's the overall architecture. The workflow starts when source code is stored in GitHub. Jenkins connects to GitHub and checks out the latest version of the application.
 
-- `Jenkinsfile`
-- `Dockerfile`
-- `pom.xml`
-- Project documentation
-- Troubleshooting guide
-- Commands reference
+> After retrieving the code, Jenkins runs a Maven build to compile and package the application into a JAR file. Once that succeeds, Docker creates a container image using the generated JAR.
 
-Keeping both the application and pipeline configuration under version control makes the project easier to maintain and reproduce.
+> The pipeline then authenticates with a Docker Hosted Repository in Nexus and pushes the image there, a repeatable, automated build process that runs whenever the application changes.
 
 ---
 
-# Jenkins Pipeline (4:00 – 5:30)
+## Scene 3: AWS Infrastructure (45 seconds)
 
-(Display the Jenkins dashboard and pipeline/job configuration.)
+**Screen:** Show the AWS EC2 console and security group configuration.
 
-Inside Jenkins, I configured a job that performs the following steps:
+**Narration**
 
-1. Clone the application from GitHub.
-2. Execute a Maven package build.
-3. Generate the application JAR.
-4. Build a Docker image.
-5. Authenticate with Nexus Repository.
-6. Push the Docker image to the private Docker registry.
+> Everything runs on an Ubuntu EC2 instance hosted on AWS. The instance hosts Jenkins, Docker, Nexus Repository, Java, and Maven.
 
-Each build produces detailed logs, making it easy to identify and troubleshoot issues.
-
-This project demonstrates how Jenkins automates repetitive software delivery tasks.
+> I configured the security group rules to allow access to SSH, Jenkins, the Nexus web interface, and the Docker Registry endpoint, an environment that closely resembles real-world development infrastructure.
 
 ---
 
-# Maven Build (5:30 – 6:15)
+## Scene 4: GitHub Repository (30 seconds)
 
-(Display the successful Maven build logs.)
+**Screen:** Show the GitHub repository.
 
-Maven handles dependency management and project packaging.
+**Narration**
 
-Running the package phase compiles the Java application and generates a deployable JAR file.
-
-Automating this process with Jenkins ensures every build follows the same standardized workflow.
+> The repository contains both the application source code and all supporting documentation: the Jenkinsfile, Dockerfile, pom.xml, and project docs including a troubleshooting guide and command reference. Keeping both the application and pipeline configuration under version control makes the project easier to maintain and reproduce.
 
 ---
 
-# Docker Build (6:15 – 7:00)
+## Scene 5: Jenkins Pipeline (60 seconds)
 
-(Display the Dockerfile and `docker images` output.)
+**Screen:** Show the Jenkins dashboard and job configuration.
 
-After the Maven build completes successfully, Docker packages the application into a container image.
+**Narration**
 
-Containerization improves consistency by ensuring the application runs in the same environment regardless of where it is deployed.
+> Inside Jenkins, I configured a job that clones the application from GitHub, executes a Maven package build, generates the JAR, builds a Docker image, authenticates with Nexus Repository, and pushes the image to the private registry.
 
----
-
-# Nexus Repository (7:00 – 8:00)
-
-(Display the Nexus Repository interface.)
-
-Rather than storing Docker images on a public registry, this project uses a private Docker hosted repository in Sonatype Nexus Repository.
-
-Using a private registry provides:
-
-- Better control over internal artifacts.
-- Version management.
-- Secure image storage.
-- Centralized distribution for deployment pipelines.
+> Each build produces detailed logs, making it easy to identify and troubleshoot issues, this is what automates repetitive software delivery tasks that would otherwise be manual.
 
 ---
 
-# Challenges Encountered (8:00 – 10:00)
+## Scene 6: Maven Build (30 seconds)
 
-(Display screenshots of Jenkins console output and terminal errors.)
+**Screen:** Show the successful Maven build logs.
 
-Like most engineering projects, this implementation involved several challenges.
+**Narration**
 
-Some of the issues I encountered included:
-
-- Docker permission errors.
-- Using `/bin/bash` in Alpine-based containers.
-- Nexus Docker Registry configuration.
-- Registry authentication failures.
-- Docker port mapping issues.
-- Connection refused errors.
-- HTTP versus HTTPS registry configuration.
-- Jenkins credential configuration.
-
-Rather than making random changes, I followed a structured debugging process:
-
-- Read the error carefully.
-- Identify the failing component.
-- Verify logs.
-- Confirm configuration.
-- Test one change at a time.
-
-This systematic approach helped isolate and resolve each issue while improving my troubleshooting skills.
+> Maven handles dependency management and project packaging. Running the package phase compiles the Java application and generates a deployable JAR file. Automating this with Jenkins ensures every build follows the same standardized workflow.
 
 ---
 
-# Key Lessons (10:00 – 11:00)
+## Scene 7: Docker Build (30 seconds)
 
-This project reinforced several important engineering concepts.
+**Screen:** Show the Dockerfile and `docker images` output.
 
-I gained practical experience with:
+**Narration**
 
-- Continuous Integration.
-- Pipeline as Code.
-- Jenkins automation.
-- Maven build lifecycle.
-- Docker containerization.
-- Artifact management.
-- Linux administration.
-- AWS infrastructure.
-- Networking.
-- Technical troubleshooting.
-
-Beyond learning the tools themselves, I developed a stronger understanding of how they integrate into a complete software delivery workflow.
+> After the Maven build completes, Docker packages the application into a container image. Containerization keeps the application running consistently, regardless of where it's deployed.
 
 ---
 
-# Closing (11:00 – 12:00)
+## Scene 8: Nexus Repository (45 seconds)
 
-Thank you for watching this project walkthrough.
+**Screen:** Show the Nexus Repository web interface.
 
-This repository includes detailed documentation covering:
+**Narration**
 
-- Project setup.
-- Architecture.
-- Commands used.
-- Troubleshooting.
-- Lessons learned.
-- Project structure.
-
-If you're interested in discussing DevOps, Cloud Engineering, CI/CD, or Infrastructure Automation, feel free to connect with me on LinkedIn or explore the repository on GitHub.
-
-Thank you for your time.
+> Rather than storing images on a public registry, this project uses a private Docker Hosted Repository in Nexus. That gives better control over internal artifacts, proper version management, secure image storage, and a centralized distribution point for deployment pipelines.
 
 ---
 
-# Recommended Screen Recording Flow
+## Scene 9: Challenges Encountered (90 seconds)
 
-Record in this order:
+**Screen:** Show screenshots of Jenkins console output and terminal errors.
 
-1. Introduction slide.
-2. Architecture diagram.
-3. AWS EC2 console.
-4. GitHub repository.
-5. Jenkins dashboard.
-6. Jenkins job configuration.
-7. Successful build history.
-8. Console Output.
-9. `pom.xml`
-10. `Dockerfile`
-11. Docker images.
-12. Nexus Repository.
-13. Troubleshooting documentation.
-14. Lessons learned.
-15. Final repository overview.
+**Narration**
+
+> Like most engineering projects, this one had real challenges: Docker permission errors, needing `sh` instead of `bash` in Alpine-based containers, Nexus Docker Registry configuration, registry authentication failures, port mapping issues, connection refused errors, HTTP versus HTTPS registry configuration, and Jenkins credential setup.
+
+> Rather than making random changes, I followed a structured process: read the error carefully, identify the failing component, check the logs, confirm the configuration, and test one change at a time. That systematic approach is what actually resolved each issue, and it sharpened my troubleshooting skills more than any of the individual fixes did.
 
 ---
 
-# Recommended On-Screen Assets
+## Scene 10: Key Lessons (45 seconds)
 
-Prepare these visuals before recording:
+**Screen:** Return to the README's Lessons Learned section.
 
-- Repository homepage.
-- Architecture diagram.
-- AWS EC2 dashboard.
-- Security Group configuration.
-- SSH terminal.
-- Jenkins dashboard.
-- Jenkins build history.
-- Successful console output.
-- `Jenkinsfile`.
-- `Dockerfile`.
-- `pom.xml`.
-- `docker images`.
-- `docker ps`.
-- Nexus Repository dashboard.
-- Docker hosted repository.
-- Uploaded Docker image.
-- README documentation.
-- Troubleshooting guide.
+**Narration**
+
+> This project reinforced Continuous Integration, Pipeline as Code, Jenkins automation, the Maven build lifecycle, Docker containerization, artifact management, Linux administration, AWS infrastructure, networking, and technical troubleshooting.
+
+> Beyond the individual tools, I came away with a much stronger sense of how they all integrate into one complete software delivery workflow.
 
 ---
 
-# Presentation Tips
+## Scene 11: Conclusion (45 seconds)
+
+**Screen:** Return to the GitHub repository homepage.
+
+**Narration**
+
+> Thank you for watching this project walkthrough.
+
+> This repository includes detailed documentation covering setup, architecture, commands, troubleshooting, lessons learned, and project structure. If you're interested in discussing DevOps, Cloud Engineering, CI/CD, or Infrastructure Automation, feel free to connect with me on LinkedIn or explore the repository on GitHub.
+
+> Thank you for your time.
+
+---
+
+## Recording Checklist
+
+Record in this order: introduction slide, architecture diagram, AWS EC2 console, GitHub repository, Jenkins dashboard, Jenkins job configuration, successful build history, console output, `pom.xml`, `Dockerfile`, Docker images, Nexus Repository, troubleshooting documentation, lessons learned, and a final repository overview.
+
+- Terminal font is readable and windows are zoomed appropriately.
+- Sensitive information (credentials, tokens, EC2 IP if you'd rather not show it) is hidden.
+- Every command executes successfully before recording.
+- Jenkins pipeline runs cleanly end to end at least once beforehand.
+- No unnecessary applications or notifications are visible during recording.
+
+---
+
+## Suggested Repository Assets
+
+- Repository homepage
+- Architecture diagram
+- AWS EC2 dashboard and Security Group configuration
+- SSH terminal session
+- Jenkins dashboard, build history, and console output
+- `Jenkinsfile`, `Dockerfile`, `pom.xml`
+- `docker images` / `docker ps` output
+- Nexus Repository dashboard, Docker Hosted Repository, and uploaded image
+- README and troubleshooting documentation
+
+---
+
+## Presentation Tips
 
 - Speak naturally rather than reading word-for-word.
 - Explain *why* each tool is used, not just *what* it does.
 - Keep terminal windows zoomed for readability.
-- Highlight how the tools work together as one system.
-- If discussing a problem, explain both the cause and the solution.
+- Highlight how the tools work together as one system, not as separate demos.
+- When discussing a problem, explain both the cause and the solution, not just "then I fixed it."
 - End with a brief summary of what you learned and what you plan to build next.
+
+---
+
+## Estimated Timeline
+
+| Section | Approximate Duration |
+|----------|----------------------|
+| Introduction | 0:45 |
+| Project Architecture | 1:00 |
+| AWS Infrastructure | 0:45 |
+| GitHub Repository | 0:30 |
+| Jenkins Pipeline | 1:00 |
+| Maven Build | 0:30 |
+| Docker Build | 0:30 |
+| Nexus Repository | 0:45 |
+| Challenges Encountered | 1:30 |
+| Key Lessons | 0:45 |
+| Conclusion | 0:45 |
+
+**Total Duration:** Approximately **8 minutes 45 seconds**
+
+---
+
+## Final Notes
+
+This demonstration is meant to show more than a working pipeline, it's meant to show the reasoning behind each stage and the real troubleshooting that came with getting it working. The Challenges Encountered section gets the most time on purpose: it's usually the part that best demonstrates actual engineering judgment, not just following a tutorial.

@@ -1,287 +1,135 @@
-# LESSONS-LEARNED.md
+# Lessons Learned
 
-> Engineering lessons, technical insights, and practical knowledge gained while building a Jenkins Continuous Integration (CI) pipeline on AWS.
+Engineering lessons, technical insights, and practical knowledge gained while building a Jenkins Continuous Integration (CI) pipeline on AWS.
 
----
-
-# Introduction
-
-Every DevOps project teaches more than just commands.
-
-Beyond installing software and executing pipelines, this project provided valuable insights into automation, infrastructure, software delivery, troubleshooting, and engineering best practices.
-
-This document summarizes the key lessons learned throughout the implementation of this CI pipeline.
+Every DevOps project teaches more than just commands. Beyond installing software and executing pipelines, this project provided valuable insights into automation, infrastructure, software delivery, troubleshooting, and engineering best practices. This document summarizes the key lessons learned throughout the implementation.
 
 ---
 
-# Table of Contents
+## Table of Contents
 
-1. Understanding Continuous Integration
-2. Jenkins as an Automation Server
-3. Pipeline as Code
-4. Why Maven Matters
-5. Docker and Containerization
-6. Artifact Management with Nexus
-7. Source Control and GitHub
-8. Cloud Infrastructure
-9. Groovy Programming
-10. Linux Fundamentals
-11. Networking
-12. Security
-13. Troubleshooting
-14. Engineering Mindset
-15. Key Takeaways
-
----
-
-# 1. Understanding Continuous Integration
-
-Before this project, Continuous Integration (CI) was mostly a theoretical concept.
-
-Building this pipeline demonstrated that CI is a practical workflow in which every code change can be automatically built, validated, and prepared for deployment.
-
-### I learned that CI helps:
-
-- Detect issues earlier in the development lifecycle.
-- Eliminate repetitive manual build steps.
-- Improve consistency across builds.
-- Increase confidence in software changes.
-- Reduce the risk of human error.
+1. [Understanding Continuous Integration](#1-understanding-continuous-integration)
+2. [Jenkins Is More Than a Build Tool](#2-jenkins-is-more-than-a-build-tool)
+3. [Pipeline as Code](#3-pipeline-as-code)
+4. [Build Automation with Maven](#4-build-automation-with-maven)
+5. [Docker Simplifies Application Packaging](#5-docker-simplifies-application-packaging)
+6. [Why Artifact Repositories Matter](#6-why-artifact-repositories-matter)
+7. [GitHub as the Source of Truth](#7-github-as-the-source-of-truth)
+8. [Working in the Cloud](#8-working-in-the-cloud)
+9. [Learning Groovy](#9-learning-groovy)
+10. [Linux Skills Are Essential](#10-linux-skills-are-essential)
+11. [Networking Matters](#11-networking-matters)
+12. [Security Should Be Built In](#12-security-should-be-built-in)
+13. [Troubleshooting Is an Engineering Skill](#13-troubleshooting-is-an-engineering-skill)
+14. [Documentation Is Part of Engineering](#14-documentation-is-part-of-engineering)
+15. [Key Takeaways](#15-key-takeaways)
+16. [Final Reflection](#final-reflection)
 
 ---
 
-# 2. Jenkins Is More Than a Build Tool
+## 1. Understanding Continuous Integration
 
-Initially, I viewed Jenkins as software that simply executes commands.
+Before this project, Continuous Integration (CI) was mostly a theoretical concept. Building this pipeline showed that CI is a practical workflow where every code change can be automatically built, validated, and prepared for deployment.
 
-This project showed that Jenkins is an automation server capable of orchestrating an entire software delivery workflow.
-
-Jenkins can:
-
-- Retrieve source code.
-- Execute build tools.
-- Run automated tests.
-- Build Docker images.
-- Manage credentials.
-- Trigger notifications.
-- Integrate with numerous external systems through plugins.
+**CI helps:** detect issues earlier in the development lifecycle, eliminate repetitive manual build steps, improve consistency across builds, increase confidence in software changes, and reduce the risk of human error.
 
 ---
 
-# 3. Pipeline as Code
+## 2. Jenkins Is More Than a Build Tool
 
-Writing pipeline logic inside a `Jenkinsfile` highlighted the benefits of treating automation as source code.
-
-### Advantages include:
-
-- Version control.
-- Collaboration.
-- Code review.
-- Reproducibility.
-- Easier maintenance.
-
-Keeping the pipeline alongside the application source ensures that infrastructure and automation evolve together.
+Initially, I viewed Jenkins as software that simply executes commands. This project showed it's an automation server capable of orchestrating an entire software delivery workflow: retrieving source code, executing build tools, running automated tests, building Docker images, managing credentials, triggering notifications, and integrating with numerous external systems through plugins.
 
 ---
 
-# 4. Build Automation with Maven
+## 3. Pipeline as Code
 
-This project reinforced the value of using a build tool.
-
-Rather than manually compiling Java applications, Maven provides a standardized process for:
-
-- Dependency management.
-- Compilation.
-- Testing.
-- Packaging.
-- Plugin execution.
-
-I also gained a better understanding of the Maven lifecycle and the purpose of the `pom.xml` file.
+Writing pipeline logic inside a `Jenkinsfile` highlighted the benefits of treating automation as source code: version control, collaboration, code review, reproducibility, and easier maintenance. Keeping the pipeline alongside the application source ensures infrastructure and automation evolve together.
 
 ---
 
-# 5. Docker Simplifies Application Packaging
+## 4. Build Automation with Maven
 
-Docker demonstrated how applications and their runtime environment can be packaged into portable, reproducible containers.
-
-Key lessons included:
-
-- Containers are isolated environments.
-- Images are templates used to create containers.
-- Port mapping enables external access to services.
-- Lightweight images may not include Bash, requiring the use of `sh`.
-- Dockerfiles define the repeatable process for building images.
+Rather than manually compiling Java applications, Maven provides a standardized process for dependency management, compilation, testing, packaging, and plugin execution. I also gained a better understanding of the Maven lifecycle and the purpose of `pom.xml`.
 
 ---
 
-# 6. Why Artifact Repositories Matter
+## 5. Docker Simplifies Application Packaging
 
-Before this project, I underestimated the role of artifact repositories.
+Docker showed how an application and its runtime environment can be packaged into portable, reproducible containers.
 
-Using Sonatype Nexus Repository clarified how organizations:
-
-- Store versioned build artifacts.
-- Manage Docker images.
-- Control access to software packages.
-- Maintain reliable distribution points.
-
-A centralized artifact repository improves traceability and consistency across environments.
+**Key lessons:** containers are isolated environments, images are templates used to create containers, port mapping enables external access to services, lightweight images may not include Bash (requiring `sh` instead), and Dockerfiles define the repeatable process for building images.
 
 ---
 
-# 7. GitHub as the Source of Truth
+## 6. Why Artifact Repositories Matter
 
-GitHub served as the central repository for application code and pipeline configuration.
-
-This reinforced the importance of:
-
-- Meaningful commit messages.
-- Version history.
-- Collaboration.
-- Repository organization.
-- Maintaining documentation alongside code.
+Before this project, I underestimated the role of artifact repositories. Using Sonatype Nexus Repository clarified how organizations store versioned build artifacts, manage Docker images, control access to software packages, and maintain reliable distribution points. A centralized artifact repository improves traceability and consistency across environments.
 
 ---
 
-# 8. Working in the Cloud
+## 7. GitHub as the Source of Truth
 
-Completing the project on AWS EC2 provided experience working in a cloud-hosted Linux environment.
-
-Key takeaways included:
-
-- Connecting to remote servers using SSH.
-- Managing services on Ubuntu.
-- Configuring network access through security groups.
-- Deploying development tools in a realistic environment.
+GitHub served as the central repository for application code and pipeline configuration, reinforcing the importance of meaningful commit messages, version history, collaboration, repository organization, and maintaining documentation alongside code.
 
 ---
 
-# 9. Learning Groovy
+## 8. Working in the Cloud
 
-Groovy was a new programming language in this project.
-
-Through practical exercises, I became familiar with concepts such as:
-
-- Variables
-- Functions (methods)
-- Parameters
-- Lists
-- Maps
-- Loops
-- Conditional statements
-
-More importantly, I learned how Groovy enables Jenkins pipelines to express automation logic in a structured and readable way.
+Completing the project on AWS EC2 provided experience working in a cloud-hosted Linux environment: connecting to remote servers using SSH, managing services on Ubuntu, configuring network access through security groups, and deploying development tools in a realistic environment.
 
 ---
 
-# 10. Linux Skills Are Essential
+## 9. Learning Groovy
 
-Many issues encountered during the project were resolved using core Linux knowledge.
-
-This reinforced the importance of understanding:
-
-- File permissions.
-- Directory structure.
-- Service management.
-- Package management.
-- Shell commands.
-- Log inspection.
-
-Strong Linux fundamentals make troubleshooting significantly more effective.
+Groovy was a new language for this project. Through practical exercises, I became familiar with variables, functions (methods), parameters, lists, maps, loops, and conditional statements. More importantly, I learned how Groovy lets Jenkins pipelines express automation logic in a structured, readable way.
 
 ---
 
-# 11. Networking Matters
+## 10. Linux Skills Are Essential
 
-Several pipeline issues were caused by networking rather than application code.
-
-Important concepts included:
-
-- Host ports vs. container ports.
-- Listening services.
-- Firewall and security group configuration.
-- Connectivity testing.
-- Registry endpoints.
-
-This emphasized that successful DevOps work often depends on understanding how systems communicate.
+Many issues encountered during the project were resolved using core Linux knowledge: file permissions, directory structure, service management, package management, shell commands, and log inspection. Strong Linux fundamentals make troubleshooting significantly more effective.
 
 ---
 
-# 12. Security Should Be Built In
+## 11. Networking Matters
 
-This project highlighted several security practices:
-
-- Avoid hardcoding credentials.
-- Store secrets in Jenkins Credentials.
-- Limit unnecessary permissions.
-- Keep software updated.
-- Protect artifact repositories.
-
-Security is not an afterthought—it is a core aspect of reliable CI/CD pipelines.
+Several pipeline issues were caused by networking rather than application code: host ports vs. container ports, listening services, firewall and security group configuration, connectivity testing, and registry endpoints. This emphasized that successful DevOps work often depends on understanding how systems communicate.
 
 ---
 
-# 13. Troubleshooting Is an Engineering Skill
+## 12. Security Should Be Built In
 
-One of the most valuable lessons was learning how to approach failures methodically.
+This project highlighted several security practices: avoid hardcoding credentials, store secrets in Jenkins Credentials, limit unnecessary permissions, keep software updated, and protect artifact repositories.
 
-Instead of changing multiple settings at once, I learned to:
-
-1. Read the error message carefully.
-2. Form a hypothesis.
-3. Test one change at a time.
-4. Verify the result.
-5. Document the solution.
-
-This structured approach makes troubleshooting more efficient and repeatable.
+Security is not an afterthought, it's a core aspect of reliable CI/CD pipelines.
 
 ---
 
-# 14. Documentation Is Part of Engineering
+## 13. Troubleshooting Is an Engineering Skill
 
-A working solution is valuable, but documenting how it was built and why decisions were made makes the work reusable by others.
-
-Creating detailed README files, setup guides, troubleshooting notes, and command references reinforces understanding and improves collaboration.
+One of the most valuable lessons was learning to approach failures methodically. Instead of changing multiple settings at once, I learned to read the error message carefully, form a hypothesis, test one change at a time, verify the result, and document the solution. This structured approach makes troubleshooting more efficient and repeatable.
 
 ---
 
-# 15. Key Takeaways
+## 14. Documentation Is Part of Engineering
 
-This project strengthened my understanding of:
-
-- Continuous Integration
-- Jenkins
-- Groovy
-- Maven
-- Docker
-- Sonatype Nexus Repository
-- GitHub
-- AWS EC2
-- Linux
-- Networking
-- Security
-- Automation
-- Documentation
-- Troubleshooting
-
-More importantly, it demonstrated that successful DevOps engineering is not only about using tools but also about understanding how those tools work together to create reliable, repeatable software delivery pipelines.
+A working solution is valuable, but documenting how it was built and why decisions were made makes the work reusable by others. Creating detailed READMEs, setup guides, troubleshooting notes, and command references reinforces understanding and improves collaboration.
 
 ---
 
-# Final Reflection
+## 15. Key Takeaways
 
-Building this project provided practical experience in designing and troubleshooting a complete CI workflow.
+This project strengthened my understanding of Continuous Integration, Jenkins, Groovy, Maven, Docker, Sonatype Nexus Repository, GitHub, AWS EC2, Linux, networking, security, automation, documentation, and troubleshooting.
 
-Beyond learning individual technologies, it reinforced the importance of:
+More importantly, it demonstrated that successful DevOps engineering isn't only about using tools, but about understanding how those tools work together to create reliable, repeatable software delivery pipelines.
 
-- Continuous learning.
-- Systematic problem-solving.
-- Automation.
-- Clear documentation.
-- Security-conscious engineering.
-- Building solutions that are maintainable and reproducible.
+---
 
-These lessons will serve as a strong foundation for more advanced topics such as Continuous Delivery (CD), Infrastructure as Code (IaC), Kubernetes, GitOps, and cloud-native application deployment.
+## Final Reflection
+
+Building this project provided practical experience designing and troubleshooting a complete CI workflow. Beyond learning individual technologies, it reinforced the importance of continuous learning, systematic problem-solving, automation, clear documentation, security-conscious engineering, and building solutions that are maintainable and reproducible.
+
+These lessons form a strong foundation for more advanced topics such as Continuous Delivery (CD), Infrastructure as Code (IaC), Kubernetes, GitOps, and cloud-native application deployment.
 
 ---
 
@@ -290,5 +138,5 @@ These lessons will serve as a strong foundation for more advanced topics such as
 - `README.md`
 - `setup.md`
 - `commands.md`
-- `trubleshooting.md`
+- `troubleshooting.md`
 - `project-structure.md`

@@ -1,340 +1,216 @@
-# PROJECT-STRUCTURE.md
+# Project Structure
 
-> A detailed explanation of the repository structure, key files, directories, and how each component contributes to the Jenkins Continuous Integration (CI) pipeline.
+A detailed explanation of the repository structure, key files, directories, and how each component contributes to the Jenkins Continuous Integration (CI) pipeline.
 
----
-
-# Overview
-
-This repository demonstrates the implementation of a Jenkins-based Continuous Integration (CI) pipeline for a Java Maven application.
-
-The project was built and tested on an AWS EC2 Ubuntu instance and integrates several DevOps tools to automate the software build process.
-
-Core technologies include:
-
-- Jenkins
-- Java
-- Maven
-- Docker
-- Sonatype Nexus Repository
-- GitHub
-- Linux (Ubuntu)
-- Groovy
+This repository demonstrates a Jenkins-based CI pipeline for a Java Maven application, built and tested on an AWS EC2 Ubuntu instance, integrating Jenkins, Java, Maven, Docker, Sonatype Nexus Repository, GitHub, Linux (Ubuntu), and Groovy.
 
 ---
 
-# Repository Structure
+## Table of Contents
 
-```
+- [Repository Structure](#repository-structure)
+- [Root Directory](#root-directory)
+- [Jenkinsfile](#jenkinsfile)
+- [Dockerfile](#dockerfile)
+- [pom.xml](#pomxml)
+- [src/](#src)
+- [target/](#target)
+- [docs/](#docs)
+- [assets/](#assets)
+- [.gitignore](#gitignore)
+- [Build Flow](#build-flow)
+- [Component Responsibilities](#component-responsibilities)
+- [Architectural Relationships](#architectural-relationships)
+- [Best Practices Applied](#best-practices-applied)
+- [Conclusion](#conclusion)
+- [Related Documentation](#related-documentation)
+
+---
+
+## Repository Structure
+
+```text
 jenkins-cicd-pipeline/
 │
 ├── Jenkinsfile
 ├── Dockerfile
 ├── pom.xml
 ├── README.md
+├── LICENSE
+├── .gitignore
 │
 ├── src/
 │   ├── main/
 │   │   ├── java/
 │   │   └── resources/
-│   │
 │   └── test/
 │
-├── target/
-│
 ├── docs/
-│   ├── SETUP.md
-│   ├── COMMANDS.md
-│   ├── TROUBLESHOOTING.md
-│   ├── LESSONS-LEARNED.md
-│   ├── PROJECT-STRUCTURE.md
-│   ├── VIDEO-SCRIPT.md
-│   └── NOTION-DOCUMENTATION.md
+│   ├── setup.md
+│   ├── commands.md
+│   ├── troubleshooting.md
+│   ├── lessons-learned.md
+│   ├── project-structure.md
+│   └── video-script.md
 │
-├── assets/
-│   ├── images/
-│
-└── .gitignore
+└── assets/
+    └── images/
 ```
+
+> **Note for you:** `target/` isn't shown here since it's a Maven-generated, `.gitignore`-excluded folder, not part of the tracked repository (see the [target/](#target) and [.gitignore](#gitignore) sections below).
 
 ---
 
-# Root Directory
+## Root Directory
 
 The root directory contains the configuration files required for building, packaging, containerizing, and automating the application.
 
 ---
 
-# Jenkinsfile
+## Jenkinsfile
 
-## Purpose
+**Purpose:** defines the Continuous Integration pipeline. Rather than configuring jobs manually through the Jenkins web interface, the pipeline is stored as code and version-controlled with the project.
 
-The `Jenkinsfile` defines the Continuous Integration pipeline.
+**Responsibilities:** the pipeline performs these stages in sequence:
 
-Rather than configuring jobs manually through the Jenkins web interface, the pipeline is stored as code and version-controlled with the project.
-
----
-
-## Responsibilities
-
-The pipeline typically performs the following stages:
-
-```
+```text
 Checkout Source Code
-↓
-
+        │
+        ▼
 Build Project
-
-↓
-
+        │
+        ▼
 Run Maven Package
-
-↓
-
+        │
+        ▼
 Build Docker Image
-
-↓
-
+        │
+        ▼
 Authenticate to Nexus
-
-↓
-
+        │
+        ▼
 Push Docker Image
 ```
 
----
-
-## Why It Matters
-
-Using a Jenkinsfile provides:
-
-- Repeatable builds
-- Version-controlled automation
-- Easier collaboration
-- Consistent CI workflows
+**Why it matters:** repeatable builds, version-controlled automation, easier collaboration, and consistent CI workflows.
 
 ---
 
-# Dockerfile
+## Dockerfile
 
-## Purpose
+**Purpose:** defines how Docker packages the Java application into a container image.
 
-Defines how Docker should package the Java application into a container image.
+**Responsibilities:**
 
----
-
-## Responsibilities
-
-Typical workflow:
-
-```
+```text
 Base Image
-
-↓
-
+        │
+        ▼
 Copy Application JAR
-
-↓
-
+        │
+        ▼
 Set Working Directory
-
-↓
-
+        │
+        ▼
 Define Startup Command
 ```
 
----
-
-## Why It Matters
-
-A Dockerfile makes application packaging:
-
-- Consistent
-- Portable
-- Reproducible
+**Why it matters:** consistent, portable, reproducible application packaging.
 
 ---
 
-# pom.xml
+## pom.xml
 
-## Purpose
+**Purpose:** Maven's project configuration file, containing project metadata, dependencies, plugins, build configuration, Java version, and artifact information.
 
-The `pom.xml` file is Maven's project configuration file.
-
-It contains:
-
-- Project metadata
-- Dependencies
-- Plugins
-- Build configuration
-- Java version
-- Artifact information
+**Why it matters:** Maven reads this file to determine how to build the application. Without it, dependencies can't be resolved, the application can't be packaged correctly, and plugins can't execute.
 
 ---
 
-## Why It Matters
-
-Maven reads this file to determine how to build the application.
-
-Without it:
-
-- Dependencies cannot be resolved.
-- The application cannot be packaged correctly.
-- Plugins cannot execute.
-
----
-
-# src/
+## src/
 
 The `src` directory contains the application's source code.
 
----
-
-## src/main/java
-
-Contains the Java application source code.
-
-Example:
-
-```
+**`src/main/java`** contains the Java application source:
+```text
 Application.java
 Controller.java
 Service.java
 ```
 
----
+**`src/main/resources`** contains configuration files, `application.properties`, and static resources.
 
-## src/main/resources
-
-Contains application resources such as:
-
-- configuration files
-- application.properties
-- static resources
+**`src/test`** contains automated test classes that validate application functionality before packaging.
 
 ---
 
-## src/test
+## target/
 
-Contains automated test classes.
+Automatically generated by Maven, containing compiled classes, packaged JAR files, build artifacts, and temporary build files:
 
-Tests validate application functionality before packaging.
-
----
-
-# target/
-
-The `target` directory is automatically generated by Maven.
-
-It contains:
-
-- compiled classes
-- packaged JAR files
-- build artifacts
-- temporary build files
-
-Example:
-
-```
+```text
 target/
-
-java-maven-app.jar
-
-classes/
-
-generated-sources/
-
-maven-status/
+├── java-maven-app.jar
+├── classes/
+├── generated-sources/
+└── maven-status/
 ```
 
----
-
-## Important
-
-This folder should **not** be edited manually.
-
-It is recreated every time Maven performs a build.
+**Important:** this folder should **not** be edited manually, and it isn't committed to the repository (see `.gitignore` below). It's recreated every time Maven performs a build.
 
 ---
 
-# docs/
+## docs/
 
-Contains all project documentation.
+Contains all project documentation, kept separate from source code to keep the repository organized.
 
-Documentation is separated from source code to keep the repository organized.
+- `setup.md`
+- `commands.md`
+- `troubleshooting.md`
+- `lessons-learned.md`
+- `project-structure.md`
+- `video-script.md`
 
-Included documents:
-
-- README.md
-- SETUP.md
-- COMMANDS.md
-- TROUBLESHOOTING.md
-- LESSONS-LEARNED.md
-- PROJECT-STRUCTURE.md
-- VIDEO-SCRIPT.md
-- NOTION-DOCUMENTATION.md
+`README.md` itself lives at the repository root, not inside `docs/`.
 
 ---
 
-# assets/
+## assets/
 
-Contains media files used throughout the documentation.
+Contains media files used throughout the documentation. Recommended organization:
 
-Recommended organization:
-
-```
+```text
 assets/
-
-screenshots/
-
-jenkins-dashboard.png
-
-successful-build.png
-
-maven-build.png
-
-docker-image.png
-
-nexus-login.png
-
-pipeline-success.png
-
-architecture/
-
-system-architecture.png
-
-pipeline-flow.png
-
-diagrams/
-
-drawio-files/
-
-png/
-
-svg/
+├── screenshots/
+│   ├── jenkins-dashboard.png
+│   ├── successful-build.png
+│   ├── maven-build.png
+│   ├── docker-image.png
+│   ├── nexus-login.png
+│   └── pipeline-success.png
+│
+├── architecture/
+│   ├── system-architecture.png
+│   └── pipeline-flow.png
+│
+└── diagrams/
+    ├── drawio-files/
+    ├── png/
+    └── svg/
 ```
 
 ---
 
-# .gitignore
+## .gitignore
 
-Purpose:
+Prevents unnecessary files from being committed:
 
-Prevents unnecessary files from being committed.
-
-Example:
-
-```
+```text
 target/
-
 .idea/
-
 .vscode/
-
 *.log
-
 *.class
-
 *.iml
 ```
 
@@ -342,11 +218,9 @@ This keeps the repository clean and avoids committing generated artifacts or edi
 
 ---
 
-# Build Flow
+## Build Flow
 
-The complete build process follows this sequence:
-
-```
+```text
 Developer Pushes Code
            │
            ▼
@@ -379,7 +253,7 @@ Pipeline Complete
 
 ---
 
-# Component Responsibilities
+## Component Responsibilities
 
 | Component | Responsibility |
 |-----------|----------------|
@@ -394,9 +268,9 @@ Pipeline Complete
 
 ---
 
-# Architectural Relationships
+## Architectural Relationships
 
-```
+```text
                 GitHub
                    │
                    ▼
@@ -416,26 +290,22 @@ Pipeline Complete
 
 ---
 
-# Best Practices Applied
+## Best Practices Applied
 
-During this project, the following engineering practices were followed:
-
-- Pipeline as Code using `Jenkinsfile`
-- Version control with Git and GitHub
-- Build automation with Maven
-- Containerization using Docker
-- Artifact management with Nexus Repository
-- Documentation-first approach
-- Troubleshooting based on log analysis
-- Cloud-based development on AWS EC2
+- Pipeline as Code using `Jenkinsfile`.
+- Version control with Git and GitHub.
+- Build automation with Maven.
+- Containerization using Docker.
+- Artifact management with Nexus Repository.
+- Documentation-first approach.
+- Troubleshooting based on log analysis.
+- Cloud-based development on AWS EC2.
 
 ---
 
-# Conclusion
+## Conclusion
 
-The repository is organized to separate application code, build configuration, automation scripts, documentation, and supporting assets.
-
-This structure improves readability, maintainability, and collaboration while reflecting common practices used in professional DevOps environments.
+The repository is organized to separate application code, build configuration, automation scripts, documentation, and supporting assets. This structure improves readability, maintainability, and collaboration, reflecting common practices used in professional DevOps environments.
 
 ---
 

@@ -1,30 +1,42 @@
-# SETUP GUIDE
+# Setup Guide
 
-> Step-by-step instructions for provisioning the Jenkins Continuous Integration environment on an AWS EC2 Ubuntu Server.
-
----
-
-# Project Overview
-
-This guide explains how to build the complete development environment used in this project.
-
-By the end of this guide you will have:
-
-- Ubuntu Server running on AWS EC2
-- Java installed
-- Maven installed
-- Git installed
-- Docker installed
-- Jenkins installed
-- Sonatype Nexus Repository running in Docker
-- Jenkins connected to GitHub
-- Jenkins connected to Docker
-- Jenkins connected to Nexus Repository
-- A fully functioning Continuous Integration pipeline
+Step-by-step instructions for provisioning the Jenkins Continuous Integration environment on an AWS EC2 Ubuntu server.
 
 ---
 
-# Environment Specifications
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Environment Specifications](#environment-specifications)
+- [Architecture](#architecture)
+- [Step 1: Launch an AWS EC2 Instance](#step-1-launch-an-aws-ec2-instance)
+- [Step 2: Update the Server](#step-2-update-the-server)
+- [Step 3: Install Git](#step-3-install-git)
+- [Step 4: Install Java](#step-4-install-java)
+- [Step 5: Install Maven](#step-5-install-maven)
+- [Step 6: Install Docker](#step-6-install-docker)
+- [Step 7: Configure Docker Permissions](#step-7-configure-docker-permissions)
+- [Step 8: Install Jenkins](#step-8-install-jenkins)
+- [Step 9: Install Required Jenkins Plugins](#step-9-install-required-jenkins-plugins)
+- [Step 10: Configure Global Tools](#step-10-configure-global-tools)
+- [Step 11: Configure GitHub Credentials](#step-11-configure-github-credentials)
+- [Step 12: Clone the Repository](#step-12-clone-the-repository)
+- [Step 13: Run Sonatype Nexus Repository](#step-13-run-sonatype-nexus-repository)
+- [Step 14: Configure Nexus](#step-14-configure-nexus)
+- [Step 15: Configure Docker for the Registry](#step-15-configure-docker-for-the-registry)
+- [Step 16: Create a Jenkins Job](#step-16-create-a-jenkins-job)
+- [Step 17: Execute the Pipeline](#step-17-execute-the-pipeline)
+- [Verification Checklist](#verification-checklist)
+
+---
+
+## Project Overview
+
+This guide walks through building the complete environment used in this project. By the end, you'll have Ubuntu Server on AWS EC2 with Java, Maven, Git, Docker, and Jenkins installed, Sonatype Nexus Repository running in Docker, Jenkins connected to GitHub, Docker, and Nexus, and a fully functioning Continuous Integration pipeline.
+
+---
+
+## Environment Specifications
 
 | Component | Version |
 |------------|----------|
@@ -33,37 +45,28 @@ By the end of this guide you will have:
 | Jenkins | Latest LTS |
 | Java | JDK 17 |
 | Maven | 3.x |
-| Docker | Latest Stable |
+| Docker | Latest stable |
 | Nexus Repository | Sonatype Nexus 3 |
-| Git | Latest Stable |
+| Git | Latest stable |
 
 ---
 
-# Architecture
+## Architecture
 
 ```text
 AWS EC2
-│
 ├── Ubuntu Server
-│
 ├── Git
-│
 ├── Java
-│
 ├── Maven
-│
 ├── Docker
-│
 ├── Jenkins
-│
 └── Nexus Repository
 ```
 
 ---
 
-# Step 1: Launch an AWS EC2 Instance
-
-Create a new EC2 instance with the following recommended configuration:
+## Step 1: Launch an AWS EC2 Instance
 
 | Setting | Value |
 |----------|-------|
@@ -72,108 +75,61 @@ Create a new EC2 instance with the following recommended configuration:
 | Storage | 20 GB or more |
 | Security Group | Allow required ports (SSH, Jenkins, Nexus) |
 
-After the instance is running, connect using SSH.
-
 ```bash
 ssh -i your-key.pem ubuntu@<EC2-PUBLIC-IP>
 ```
 
 ---
 
-# Step 2: Update the Server
-
-Update package indexes and install the latest available updates.
+## Step 2: Update the Server
 
 ```bash
 sudo apt update
 sudo apt upgrade -y
-```
-
-Verify the operating system:
-
-```bash
 cat /etc/os-release
 ```
 
 ---
 
-# Step 3: Install Git
-
-Install Git:
+## Step 3: Install Git
 
 ```bash
 sudo apt install git -y
-```
-
-Verify installation:
-
-```bash
 git --version
 ```
 
 ---
 
-# Step 4: Install Java
-
-Install Java Development Kit (JDK):
+## Step 4: Install Java
 
 ```bash
 sudo apt install openjdk-17-jdk -y
-```
-
-Verify:
-
-```bash
 java -version
 ```
 
 ---
 
-# Step 5: Install Maven
-
-Install Maven:
+## Step 5: Install Maven
 
 ```bash
 sudo apt install maven -y
-```
-
-Verify:
-
-```bash
 mvn -version
 ```
 
 ---
 
-# Step 6: Install Docker
-
-Install Docker:
+## Step 6: Install Docker
 
 ```bash
 sudo apt install docker.io -y
-```
-
-Enable Docker:
-
-```bash
 sudo systemctl enable docker
-```
-
-Start Docker:
-
-```bash
 sudo systemctl start docker
-```
-
-Verify:
-
-```bash
 sudo systemctl status docker
 ```
 
 ---
 
-# Step 7: Configure Docker Permissions
+## Step 7: Configure Docker Permissions
 
 To run Docker commands without `sudo`, add your user to the Docker group:
 
@@ -181,36 +137,27 @@ To run Docker commands without `sudo`, add your user to the Docker group:
 sudo usermod -aG docker $USER
 ```
 
-Apply the new group membership by logging out and back in, or by starting a new session.
-
-Verify:
+Apply the new group membership by logging out and back in, or starting a new session. Verify:
 
 ```bash
 docker ps
 ```
 
-If you receive a "permission denied" error, ensure your group membership has taken effect before proceeding.
+If you get a "permission denied" error, make sure your group membership has actually taken effect before proceeding.
 
 ---
 
-# Step 8: Install Jenkins
+## Step 8: Install Jenkins
 
-Add the Jenkins repository and install the Jenkins package according to the official installation instructions.
-
-After installation:
+Add the Jenkins repository and install the Jenkins package following the official installation instructions, then:
 
 ```bash
 sudo systemctl enable jenkins
 sudo systemctl start jenkins
-```
-
-Verify:
-
-```bash
 sudo systemctl status jenkins
 ```
 
-Open the Jenkins web interface using your browser:
+Open Jenkins in your browser:
 
 ```text
 http://<EC2-PUBLIC-IP>:8080
@@ -220,11 +167,7 @@ Complete the initial setup wizard and install the recommended plugins.
 
 ---
 
-# Step 9: Install Required Jenkins Plugins
-
-Install the plugins used in this project.
-
-Recommended plugins include:
+## Step 9: Install Required Jenkins Plugins
 
 - Git
 - GitHub
@@ -234,67 +177,32 @@ Recommended plugins include:
 - Credentials
 - Maven Integration
 
-After installation, restart Jenkins if prompted.
+Restart Jenkins if prompted after installation.
 
 ---
 
-# Step 10: Configure Global Tools
+## Step 10: Configure Global Tools
 
-Navigate to:
-
-```
-Manage Jenkins
-→ Tools
-```
-
-Configure:
-
-- Git
-- JDK
-- Maven
-
-Use meaningful tool names that match those referenced in your Jenkins jobs or pipelines.
+Navigate to **Manage Jenkins → Tools** and configure Git, JDK, and Maven. Use meaningful tool names that match those referenced in your Jenkins jobs or pipelines.
 
 ---
 
-# Step 11: Configure GitHub Credentials
+## Step 11: Configure GitHub Credentials
 
-Create credentials for accessing your GitHub repository.
-
-Navigate to:
-
-```
-Manage Jenkins
-→ Credentials
-```
-
-Add the appropriate credential type (for example, username/password or personal access token, depending on your setup).
-
-Assign a clear **Credential ID** so it can be referenced by Jenkins jobs.
+Navigate to **Manage Jenkins → Credentials** and add the appropriate credential type (username/password or a personal access token, depending on your setup). Assign a clear **Credential ID** so it can be referenced by Jenkins jobs.
 
 ---
 
-# Step 12: Clone the Repository
-
-Clone the project:
+## Step 12: Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/Jenkins-cicd-pipeline.git
-```
-
-Move into the project directory:
-
-```bash
-cd Jenkins-cicd-pipeline
+git clone https://github.com/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline.git
+cd jenkins-cicd-pipeline
 ```
 
 ---
 
-# Step 13: Run Sonatype Nexus Repository
-
-Start Nexus in Docker using a persistent volume.
-
-Example:
+## Step 13: Run Sonatype Nexus Repository
 
 ```bash
 docker volume create nexus-data
@@ -305,11 +213,7 @@ docker run -d \
   -p 8083:8083 \
   -v nexus-data:/nexus-data \
   sonatype/nexus3
-```
 
-Confirm the container is running:
-
-```bash
 docker ps
 ```
 
@@ -317,78 +221,75 @@ Wait for Nexus to complete its initial startup before logging in.
 
 ---
 
-# Step 14: Configure Nexus
-
-After Nexus is available:
+## Step 14: Configure Nexus
 
 - Sign in using the administrator account.
 - Change the default password.
-- Create the required Docker hosted repository.
+- Create the required Docker Hosted Repository.
 - Configure the repository settings to match your pipeline.
 
-Document the repository name and endpoint, as they will be used by Jenkins during image publication.
+Document the repository name and endpoint, you'll need both when Jenkins publishes images.
 
 ---
 
-# Step 15: Configure Docker for the Registry
+## Step 15: Configure Docker for the Registry
 
-If your registry uses HTTP, configure Docker appropriately before attempting to authenticate and push images.
+If your Nexus registry uses HTTP rather than HTTPS (common in a local or single-EC2-instance setup like this one), Docker will refuse to push or pull against it by default. You need to explicitly tell Docker to trust that registry.
 
-Restart Docker after making configuration changes.
+Edit (or create) `/etc/docker/daemon.json` on the EC2 instance:
 
-Verify connectivity to the registry before continuing.
+```bash
+sudo vim /etc/docker/daemon.json
+```
+
+Add the registry as an insecure registry:
+
+```json
+{
+  "insecure-registries": ["<EC2-PUBLIC-IP>:8083"]
+}
+```
+
+Restart Docker for the change to take effect:
+
+```bash
+sudo systemctl restart docker
+```
+
+Verify connectivity before continuing:
+
+```bash
+curl http://<EC2-PUBLIC-IP>:8083/v2/
+```
+
+A response (rather than a connection error) confirms Docker can reach the registry. This step is the most common source of `docker login` timeouts and `connection refused` errors, if authentication fails later, this is the first place to double-check.
 
 ---
 
-# Step 16: Create a Jenkins Job
+## Step 16: Create a Jenkins Job
 
-Create either:
-
-- Freestyle Project
-- Pipeline Project
-
-Configure:
-
-- Source Code Management (GitHub)
-- Build Triggers (optional)
-- Build Steps
-- Credentials
-- Pipeline definition (for Pipeline jobs)
+Create either a Freestyle Project or a Pipeline Project, and configure Source Code Management (GitHub), build triggers (optional), build steps, credentials, and the pipeline definition (for Pipeline jobs).
 
 ---
 
-# Step 17: Execute the Pipeline
+## Step 17: Execute the Pipeline
 
-Run the job.
-
-A successful execution should perform the following:
-
-1. Retrieve the latest source code.
-2. Execute the Maven build.
-3. Package the application.
-4. Build the Docker image.
-5. Authenticate with the Docker registry.
-6. Publish the image to Nexus.
+Run the job. A successful execution should retrieve the latest source code, execute the Maven build, package the application, build the Docker image, authenticate with the Docker registry, and publish the image to Nexus.
 
 Review the Jenkins console output to verify each stage.
 
 ---
 
-# Verification Checklist
-
-Confirm the following:
+## Verification Checklist
 
 - AWS EC2 instance is running.
 - Jenkins is accessible.
-- Git is installed.
-- Java is installed.
-- Maven is installed.
+- Git, Java, and Maven are installed.
 - Docker is installed and operational.
+- Docker is configured to trust the Nexus registry (if using HTTP).
 - Nexus container is running.
 - Jenkins credentials are configured.
 - GitHub repository is reachable.
 - Maven build completes successfully.
 - Docker image builds successfully.
 - Image is available in the Nexus repository.
-
----
