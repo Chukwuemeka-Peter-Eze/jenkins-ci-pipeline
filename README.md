@@ -541,9 +541,9 @@ permission denied while trying to connect to the Docker daemon socket
 sudo usermod -aG docker jenkins
 sudo systemctl restart jenkins
 ```
-
+<!--
 ![Docker Permission Denied](assets/images/docker-permission-denied.png)
-
+-->
 ### Issue 2: `/bin/bash` Not Found
 
 **Error**
@@ -557,9 +557,9 @@ exec: "/bin/bash": no such file or directory
 ```bash
 docker exec -it <container-id> sh
 ```
-
+<!--
 ![Docker Shell Error](assets/images/docker-bash-error.png)
-
+-->
 ### Issue 3: Vim Could Not Save File
 
 **Error**
@@ -569,9 +569,9 @@ E45: 'readonly' option is set
 **Root cause:** the file was opened without write permission.
 
 **Resolution:** reopen with sudo (`sudo vim filename`), or write out with `:w !sudo tee %`.
-
+<!--
 ![Vim Error](assets/images/vim-readonly-error.png)
-
+-->
 ### Issue 4: Docker Login Timeout
 
 **Error**
@@ -581,9 +581,9 @@ Client.Timeout exceeded while awaiting headers
 **Root cause:** the Docker Registry endpoint was unreachable due to networking or port configuration.
 
 **Resolution:** verified the Nexus container status, confirmed the Docker Registry connector configuration, checked AWS Security Groups, and verified the Docker port mapping.
-
+<!--
 ![Docker Login Timeout](assets/images/docker-login-timeout.png)
-
+-->
 ### Issue 5: 404 Not Found
 
 **Error**
@@ -593,9 +593,9 @@ Client.Timeout exceeded while awaiting headers
 **Root cause:** Docker was authenticating against the wrong endpoint or an incorrect port.
 
 **Resolution:** configured the Docker Hosted Repository correctly and used the appropriate Docker connector port.
-
+<!--
 ![404 Error](assets/images/docker-404-error.png)
-
+-->
 ### Issue 6: Connection Refused
 
 **Error**
@@ -608,9 +608,9 @@ dial tcp ... connect: connection refused
 ```bash
 sudo ss -tlnp
 ```
-
+<!--
 ![Connection Refused](assets/images/docker-connection-refused.png)
-
+-->
 ### Issue 7: 401 Unauthorized
 
 **Error**
@@ -620,9 +620,9 @@ sudo ss -tlnp
 **Root cause:** incorrect Docker Registry credentials.
 
 **Resolution:** used the built-in Nexus administrator account, with the correct username and password stored securely in Jenkins Credentials.
-
+<!--
 ![401 Unauthorized](assets/images/docker-401-unauthorized.png)
-
+-->
 ---
 
 ## Important Commands Practiced
