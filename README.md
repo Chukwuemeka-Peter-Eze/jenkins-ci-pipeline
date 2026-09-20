@@ -1,11 +1,11 @@
-# Jenkins CI/CD Pipeline with Java, Maven, Docker, Nexus Repository & AWS EC2
+# Jenkins CI Pipeline with Java, Maven, Docker, Nexus Repository & AWS EC2
 
 <div align="center">
 
-![GitHub last commit](https://img.shields.io/github/last-commit/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub repo size](https://img.shields.io/github/repo-size/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub stars](https://img.shields.io/github/stars/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
-![GitHub forks](https://img.shields.io/github/forks/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/Chukwuemeka-Peter-Eze/jenkins-ci-pipeline?style=for-the-badge)
+![GitHub repo size](https://img.shields.io/github/repo-size/Chukwuemeka-Peter-Eze/jenkins-ci-pipeline?style=for-the-badge)
+![GitHub stars](https://img.shields.io/github/stars/Chukwuemeka-Peter-Eze/jenkins-ci-pipeline?style=for-the-badge)
+![GitHub forks](https://img.shields.io/github/forks/Chukwuemeka-Peter-Eze/jenkins-ci-pipeline?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Jenkins](https://img.shields.io/badge/Jenkins-CI-red?style=for-the-badge&logo=jenkins)
 ![Docker](https://img.shields.io/badge/Docker-Containerization-blue?style=for-the-badge&logo=docker)
@@ -72,7 +72,7 @@ This project also includes real-world troubleshooting scenarios encountered duri
 - Authenticate Jenkins with Nexus Repository.
 - Push Docker images to a private artifact repository.
 - Practice Linux system administration commands.
-- Gain practical experience troubleshooting CI/CD pipeline failures.
+- Gain practical experience troubleshooting CI pipeline failures.
 - Produce professional documentation suitable for a DevOps portfolio.
 
 ---
@@ -234,8 +234,8 @@ ssh -i my-key.pem ubuntu@<EC2-PUBLIC-IP>
 On the EC2 instance (or locally, to review the project first):
 
 ```bash
-git clone https://github.com/Chukwuemeka-Peter-Eze/jenkins-cicd-pipeline.git
-cd jenkins-cicd-pipeline
+git clone https://github.com/Chukwuemeka-Peter-Eze/jenkins-ci-pipeline.git
+cd jenkins-ci-pipeline
 ```
 
 ---
@@ -401,7 +401,7 @@ Port `8081` serves the Nexus web interface, and `8083` is the Docker registry co
 - Private Docker registry
 - Secure image storage
 - Version control for artifacts
-- Integration with CI/CD pipelines
+- Integration with CI pipelines
 - Faster deployments using internal repositories
 - Reduced dependency on public registries
 
@@ -541,9 +541,7 @@ permission denied while trying to connect to the Docker daemon socket
 sudo usermod -aG docker jenkins
 sudo systemctl restart jenkins
 ```
-<!--
-![Docker Permission Denied](assets/images/docker-permission-denied.png)
--->
+
 ### Issue 2: `/bin/bash` Not Found
 
 **Error**
@@ -557,9 +555,7 @@ exec: "/bin/bash": no such file or directory
 ```bash
 docker exec -it <container-id> sh
 ```
-<!--
-![Docker Shell Error](assets/images/docker-bash-error.png)
--->
+
 ### Issue 3: Vim Could Not Save File
 
 **Error**
@@ -569,9 +565,7 @@ E45: 'readonly' option is set
 **Root cause:** the file was opened without write permission.
 
 **Resolution:** reopen with sudo (`sudo vim filename`), or write out with `:w !sudo tee %`.
-<!--
-![Vim Error](assets/images/vim-readonly-error.png)
--->
+
 ### Issue 4: Docker Login Timeout
 
 **Error**
@@ -581,9 +575,7 @@ Client.Timeout exceeded while awaiting headers
 **Root cause:** the Docker Registry endpoint was unreachable due to networking or port configuration.
 
 **Resolution:** verified the Nexus container status, confirmed the Docker Registry connector configuration, checked AWS Security Groups, and verified the Docker port mapping.
-<!--
-![Docker Login Timeout](assets/images/docker-login-timeout.png)
--->
+
 ### Issue 5: 404 Not Found
 
 **Error**
@@ -593,9 +585,7 @@ Client.Timeout exceeded while awaiting headers
 **Root cause:** Docker was authenticating against the wrong endpoint or an incorrect port.
 
 **Resolution:** configured the Docker Hosted Repository correctly and used the appropriate Docker connector port.
-<!--
-![404 Error](assets/images/docker-404-error.png)
--->
+
 ### Issue 6: Connection Refused
 
 **Error**
@@ -608,9 +598,7 @@ dial tcp ... connect: connection refused
 ```bash
 sudo ss -tlnp
 ```
-<!--
-![Connection Refused](assets/images/docker-connection-refused.png)
--->
+
 ### Issue 7: 401 Unauthorized
 
 **Error**
@@ -620,9 +608,7 @@ sudo ss -tlnp
 **Root cause:** incorrect Docker Registry credentials.
 
 **Resolution:** used the built-in Nexus administrator account, with the correct username and password stored securely in Jenkins Credentials.
-<!--
-![401 Unauthorized](assets/images/docker-401-unauthorized.png)
--->
+
 ---
 
 ## Important Commands Practiced
@@ -739,7 +725,7 @@ cd
 ## Repository Structure
 
 ```text
-jenkins-cicd-pipeline/
+jenkins-ci-pipeline/
 │
 ├── Jenkinsfile
 ├── Dockerfile
