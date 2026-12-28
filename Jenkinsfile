@@ -1,9 +1,9 @@
 def gv
 
-pipeline {   
+pipeline {
     agent any
     tools {
-        maven 'maven-3.9'
+        maven 'maven-3.10'
     }
     stages {
         stage("init") {
@@ -36,6 +36,7 @@ pipeline {
                     gv.deployApp()
                 }
             }
-        }               
+        }
     }
-} 
+}
+
